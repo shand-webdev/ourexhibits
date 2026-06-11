@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}OURWAYS STUDIO // RESEARCH{% endblock %}
+
+{% block content %}
+<div class="research-wrapper">
+    <!-- Top Header -->
+    <div class="research-header">
+        <h1 class="page-title">Research Ledger & Investigations</h1>
+        <p class="subtitle-text">The documentation directory of material experiments, mechanical prototypes, and spatial logs. An open repository of our studio's practice.</p>
+    </div>
+
+    <!-- Dual Column Grid Layout -->
+    <div class="research-grid">
+        <!-- Left Column: Abstract Logs / Metadata Archive -->
+        <div class="research-logs-panel">
+            <div class="panel-header">Active Investigation Logs</div>
+            <div class="logs-index-list">
+                <div class="log-entry-item">
+                    <span class="log-num">LOG // 04</span>
+                    <span class="log-date">2026.04.11</span>
+                    <h3 class="log-entry-title">Nitinol Wire Fatigue Calibration</h3>
+                    <p class="log-entry-snippet">Testing tension load decay of shape-memory wires across 200,000 cycles. Investigating the drift in actuator response time and deflection rates under constant thermal shift parameters.</p>
+                </div>
+                
+                <div class="log-entry-item">
+                    <span class="log-num">LOG // 03</span>
+                    <span class="log-date">2026.02.18</span>
+                    <h3 class="log-entry-title">Refraction Index Shifts on Laminated Dichroic glass</h3>
+                    <p class="log-entry-snippet">Measuring laser beam dispersion across double-glazed glass blocks. Recording color shift variations under daylight fluctuations to standardize spatial light projections.</p>
+                </div>
+
+                <div class="log-entry-item">
+                    <span class="log-num">LOG // 02</span>
+                    <span class="log-date">2025.11.02</span>
+                    <h3 class="log-entry-title">CAN-bus Motor Communication Latency</h3>
+                    <p class="log-entry-snippet">Designing high-throughput coordinate packet structures for Teensy controllers. Calibrating system latency down to 2.4ms across 144 independent active nodes.</p>
+                </div>
+
+                <div class="log-entry-item">
+                    <span class="log-num">LOG // 01</span>
+                    <span class="log-date">2025.08.15</span>
+                    <h3 class="log-entry-title">PETG Webbing Stress Calibrations</h3>
+                    <p class="log-entry-snippet">Structural testing of bio-polymer 3D prints under vertical load. Documenting shear failures along recursive spatial paths to optimize print geometry shell thickness.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column: Founding Essay -->
+        <div class="research-essay-panel">
+            <div class="panel-header">Founding Investigation Statement</div>
+            <div class="essay-content">
+                <h2 class="essay-title">The Kinetics of Inhabitation</h2>
+                <span class="essay-meta">PUBLISHED: JUNE 2026 // AUTHOR: OURWAYS STUDY GROUP</span>
+                
+                <p class="essay-p">
+                    How do we experience space when the boundaries around us move? In an era dominated by flat, virtual interactions, physical space remains the only medium that demands full sensory presence. Our studio was founded on a simple question: what happens to the human cognitive relationship with architecture when structural elements actuate in response to our bodies?
+                </p>
+                
+                <p class="essay-p">
+                    At Ourways Studio, our research focuses on the intersection of three disciplines: computational geometry, physical mechanics, and materials. We do not design static sculptures; we build adaptive spatial structures. We believe that steel, glass, and copper are not inert resources to be shaped, but active components that hold tension, refract light, and expand under force. Every project we build is a physical test of a specific variable—scale, material speed, frequency shifts, and human density.
+                </p>
+                
+                <p class="essay-p">
+                    Our practice operates under a strict Bangalore-based fabrication loop. By partnering with local precision workshops, component manufacturers, and metal craftsmen, we ensure that every linkage, servo carriage, and joint is engineered to physical limits. Our research catalog is an open ledger. We publish our engineering drawings, sensor control logic, and process failure notes. We reject the rendering as a final product. For us, knowledge is only produced when the material is cut, the motor is calibrated, and the structure moves in a real room.
+                </p>
+                
+                <div class="essay-signoff">
+                    <span class="ln-1">Ourways Studio</span>
+                    <span class="ln-2">Bangalore, India</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

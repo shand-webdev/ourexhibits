@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}OURWAYS STUDIO // CONTACT{% endblock %}
+
+{% block content %}
+<div class="contact-wrapper">
+    <div class="contact-header">
+        <h1 class="page-title">Project Manifest & Inquiry</h1>
+        <p class="subtitle-text">Curator, institutional, and exhibition partnership portal. Connect with our design studio in Bangalore.</p>
+    </div>
+
+    <div class="contact-grid">
+        <!-- The Intake Form -->
+        <div class="contact-form-panel">
+            <div class="panel-header">Project Inquiry Form</div>
+            
+            <form id="tactical-contact-form" class="tactical-form">
+                <div class="form-row-grid">
+                    <div class="form-group">
+                        <label for="name">Your Name *</label>
+                        <input type="text" id="name" name="name" placeholder="Name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="organization">Institution / Organization</label>
+                        <input type="text" id="organization" name="organization" placeholder="Museum, Gallery, City Space">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" name="email" placeholder="email@address.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="exhibit_interest">Area of Interest</label>
+                    <select id="exhibit_interest" name="exhibit_interest">
+                        <option value="General Inquiry">General Inquiry</option>
+                        <option value="PROJECT-01">Kinetic Titanium Facade</option>
+                        <option value="PROJECT-02">Tempered Glass Refractive Pavilion</option>
+                        <option value="PROJECT-03">Modular Polymeric Structural Canopy</option>
+                        <option value="PROJECT-04">Magnetic Tension Balancing Balustrade</option>
+                        <option value="PROJECT-05">Architectural Pneumatic Membrane</option>
+                        <option value="PRODUCT-01">Lumina Kinetic Pendant Light</option>
+                        <option value="Custom Collaboration">Custom Collaboration Commission</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Project Parameters & Message *</label>
+                    <textarea id="message" name="message" rows="6" placeholder="Describe spatial constraints, physical materials, desired timeline, or commission details..." required></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-submit-transmission">
+                        <span class="btn-text">Submit Project Manifest</span>
+                        <span class="btn-icon"><i class="fa-solid fa-arrow-right"></i></span>
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Terminal Status Output Console -->
+        <div class="contact-terminal-logs">
+            <div class="panel-header">Studio Intake Status</div>
+            <div class="terminal-screen" id="log-screen">
+                <div class="log-line system-line">> System: Ready for input parameters.</div>
+                <div class="log-line info-line">> Connection established with Bangalore studio server.</div>
+            </div>
+            
+            <div class="terminal-panel-footer">
+                <div class="signal-strength">
+                    <span class="lbl">Server Node:</span>
+                    <span class="val">Bangalore // Online</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+{% block title %}OURWAYS STUDIO // SELECTED WORKS{% endblock %}
+
+{% block content %}
+<!-- 1. HERO HEADER LANDING SPACE -->
+<div class="hero-landing-space">
+    <div class="video-background-container">
+        <!-- Silent looping high-quality industrial fabrication video -->
+        <video autoplay loop muted playsinline class="hero-bg-video">
+            <source src="{{ url_for('static', filename='videos/hero_bg.mp4') }}" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        <div class="video-overlay"></div>
+    </div>
+    
+    <div class="hero-editorial-content">
+        <h2 class="hero-studio-tag">// OURWAYS STUDIO</h2>
+        <h1 class="hero-main-title">MATERIAL. MOTION. SPACE.</h1>
+        <p class="hero-lead-text">
+            We investigate how kinetic structures and material motion reshape the way people inhabit space. Our studio builds that investigation as installations, objects, and environments.
+        </p>
+    </div>
+</div>
+
+<!-- 2. NAVIGATION & FILTERS -->
+<div class="filter-controls-terminal">
+    <div class="filter-lbl">FILTER / VIEW:</div>
+    <div class="filter-buttons">
+        <button class="filter-btn active" data-filter="all">All Projects</button>
+        <button class="filter-btn" data-filter="Metal">Metal</button>
+        <button class="filter-btn" data-filter="Glass">Glass</button>
+        <button class="filter-btn" data-filter="Installations">Installations</button>
+        <button class="filter-btn" data-filter="Our Products">Our Products</button>
+        <button class="filter-btn" data-filter="Research">Research</button>
+    </div>
+</div>
+
+<!-- 3. EXHIBIT Showcase CARDS -->
+<div class="masonry-wrapper">
+    <div class="section-divider-title">SELECTED WORKS</div>
+    <div class="masonry-grid" id="exhibits-grid">
+        {% for exhibit in exhibits %}
+        <div class="exhibit-card" 
+             data-category="{{ exhibit.category }}" 
+             data-id="{{ exhibit.id }}"
+             data-title="{{ exhibit.title }}"
+             data-material="{{ exhibit.material }}"
+             data-dimensions="{{ exhibit.dimensions }}"
+             data-weight="{{ exhibit.weight }}"
+             data-location="{{ exhibit.location }}"
+             data-desc="{{ exhibit.description }}">
+             
+            <!-- Clean minimalist layout card ticks -->
+            <div class="card-tick top-left"></div>
+            <div class="card-tick top-right"></div>
+            <div class="card-tick bottom-left"></div>
+            <div class="card-tick bottom-right"></div>
+
+            <!-- Media Container -->
+            <div class="media-container">
+                <div class="media-overlay-details">
+                    <span class="cam-coord">{{ exhibit.location }}</span>
+                    <span class="sys-load">{{ exhibit.date }}</span>
+                </div>
+                <img src="{{ exhibit.image }}" alt="{{ exhibit.title }}" class="exhibit-image">
+            </div>
+
+            <!-- Card Info Area -->
+            <div class="card-info-area">
+                <div class="card-header-row">
+                    <span class="card-serial">{{ exhibit.id }}</span>
+                    <span class="card-cat">{{ exhibit.category }}</span>
+                </div>
+                <h3 class="card-title">{{ exhibit.title }}</h3>
+                <p class="card-short-desc">{{ exhibit.description }}</p>
+                
+                <div class="card-technical-specs">
+                    <div class="spec-row">
+                        <span class="s-lbl">Materials:</span>
+                        <span class="s-val">{{ exhibit.material }}</span>
+                    </div>
+                    <div class="spec-row">
+                        <span class="s-lbl">Dimensions:</span>
+                        <span class="s-val">{{ exhibit.dimensions }}</span>
+                    </div>
+                    <div class="spec-row">
+                        <span class="s-lbl">Location:</span>
+                        <span class="s-val">{{ exhibit.location }}</span>
+                    </div>
+                </div>
+
+                <div class="card-action-bar">
+                    <button class="btn-card-action view-telemetry-btn">
+                        <span>VIEW SPECIFICATIONS</span>
+                        <i class="fa-solid fa-arrow-right-long"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+
+        <!-- Research Placeholder Empty State Card (Visible only when 'Research' category is selected) -->
+        <div class="exhibit-card research-placeholder-card" data-category="Research" style="display: none;">
+            <div class="card-tick top-left"></div>
+            <div class="card-tick top-right"></div>
+            <div class="card-tick bottom-left"></div>
+            <div class="card-tick bottom-right"></div>
+
+            <div class="media-container" style="display: flex; align-items: center; justify-content: center; text-align: center; padding: 30px;">
+                <div class="media-grid-lines"></div>
+                <div style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-secondary); z-index: 2; line-height: 1.6;">
+                    [ RESEARCH REGISTER // COMPILING ]<br>
+                    <span style="font-size: 0.6rem; color: var(--text-muted);">ACTIVE LOGS PENDING VERIFICATION</span>
+                </div>
+            </div>
+
+            <div class="card-info-area">
+                <div class="card-header-row">
+                    <span class="card-serial">LOG-00</span>
+                    <span class="card-cat">Research</span>
+                </div>
+                <h3 class="card-title">Founding Investigation Statement</h3>
+                <p class="card-short-desc">Ongoing material trials, structural drawings, and process diaries are documented in our research directory.</p>
+                
+                <div class="card-technical-specs">
+                    <div class="spec-row">
+                        <span class="s-lbl">Status:</span>
+                        <span class="s-val">Publishing // Open</span>
+                    </div>
+                    <div class="spec-row">
+                        <span class="s-lbl">Logs Count:</span>
+                        <span class="s-val">04 Active Logs</span>
+                    </div>
+                </div>
+
+                <div class="card-action-bar">
+                    <a href="{{ url_for('research') }}" class="btn-card-action" style="text-decoration: none;">
+                        <span>GO TO RESEARCH DIRECTORY</span>
+                        <i class="fa-solid fa-arrow-right-long"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
